@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1043" height="708" viewBox="0 0 1043 708" role="img" aria-label="userenum — network lab (Samba AD + services)">
+<rect width="1043" height="708" rx="10" fill="#0d1117"/>
+<rect width="1043" height="30" rx="10" fill="#161b22"/><rect y="20" width="1043" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="521" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">userenum — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">userenum --from scan.json</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST         KIND    NAME             RID   SOURCE                 DETAIL</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">-----------  ------  ---------------  ----  ---------------------  ------------------------------------------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.10   domain  lab.local              cldap                  NetBIOS LAB, DC dc01.lab.local, site Default-First-Site-Nam…</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">10.77.0.10   lsa     null session           lsa                    refused (LsarOpenPolicy2: 0xc0000022)</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">10.77.0.10   policy  password policy        samr                   minimum length 0, no account lockout</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">10.77.0.10   user    Administrator    500   cldap, kerberos, samr  description: Built-in account for administering the compute…</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">10.77.0.10   user    Guest            501   kerberos, samr         description: Built-in account for guest access to the compu…</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">10.77.0.10   user    krbtgt           502   kerberos, samr         description: Key Distribution Center Service Account</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">10.77.0.10   user    DC01$            1000  samr</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">10.77.0.10   user    auditor          1103  cldap, kerberos, samr</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">10.77.0.10   user    svc_sql          1104  cldap, kerberos, samr  description: SQL service account</tspan></text>
+<text x="20" y="287"><tspan fill="#c9d1d9">10.77.0.10   user    asrep_user       1105  kerberos, samr</tspan></text>
+<text x="20" y="305"><tspan fill="#c9d1d9">10.77.0.10   user    helpdesk         1106  cldap, kerberos, samr  description: temp pa*** He***</tspan></text>
+<text x="20" y="323"><tspan fill="#c9d1d9">10.77.0.10   user    old_admin        1107  kerberos, samr</tspan></text>
+<text x="20" y="341"><tspan fill="#c9d1d9">10.77.0.10   user    nopass_user      1108  kerberos, samr</tspan></text>
+<text x="20" y="359"><tspan fill="#c9d1d9">10.77.0.10   user    legacyweb$       1109  samr</tspan></text>
+<text x="20" y="377"><tspan fill="#c9d1d9">10.77.0.10   user    APPSRV01$        1110  samr</tspan></text>
+<text x="20" y="395"><tspan fill="#c9d1d9">10.77.0.10   user    WEB01$           1111  samr</tspan></text>
+<text x="20" y="413"><tspan fill="#c9d1d9">10.77.0.10   user    FILESRV02$       1112  samr</tspan></text>
+<text x="20" y="431"><tspan fill="#c9d1d9">10.77.0.10   user    svc_iis          1113  kerberos, samr</tspan></text>
+<text x="20" y="449"><tspan fill="#c9d1d9">10.77.0.10   user    EVILPC01$        1114  samr</tspan></text>
+<text x="20" y="467"><tspan fill="#c9d1d9">10.77.0.10   user    syncsvc          1115  kerberos, samr</tspan></text>
+<text x="20" y="485"><tspan fill="#c9d1d9">10.77.0.10   user    gpo_editor       1116  kerberos, samr</tspan></text>
+<text x="20" y="503"><tspan fill="#c9d1d9">10.77.0.10   user    migrated_admin   1118  kerberos, samr</tspan></text>
+<text x="20" y="521"><tspan fill="#c9d1d9">10.77.0.10   user    migrated_user    1119  kerberos, samr</tspan></text>
+<text x="20" y="539"><tspan fill="#c9d1d9">10.77.0.10   user    PRE2K01$         1120  samr</tspan></text>
+<text x="20" y="557"><tspan fill="#484f58" font-style="italic">… 15 more row(s)</tspan></text>
+<text x="20" y="593"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="611"><tspan fill="#484f58">--------  --------------  ----------------------------------------------------------</tspan></text>
+<text x="20" y="629"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:445  1 account description(s) mention a password</tspan></text>
+<text x="20" y="647"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:445  SAMR lists 27 accounts to anonymous sessions</tspan></text>
+<text x="20" y="665"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:445  Anonymous RID cycling through LSA: 2 names</tspan></text>
+<text x="20" y="683"><tspan fill="#8b949e" font-weight="bold">INFO</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  CLDAP netlogon pings confirm account names (4 of 44 tried)</tspan></text>
+</g>
+</svg>

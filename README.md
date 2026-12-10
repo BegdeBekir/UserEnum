@@ -4,6 +4,10 @@
 
 **Point it at a DC with no account: it finds the domain with an LDAP ping, tries every anonymous path to the user list (SAMR, LSA RID cycling, LDAP), reads the lockout policy when SAMR allows it, confirms candidate names without a single Kerberos failure event, flags accounts that hand out AS-REPs, and writes the names it found to a file.**
 
+![UserEnum — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Where SAMR answers, account descriptions come with it (SamrQueryDisplayInformation) and are searched for passwords.
 When the null session gets nothing, the same reads are retried as guest. Hosts that answer neither CLDAP nor LDAP
 still give their domain through the SMB NTLM challenge.
