@@ -16,7 +16,7 @@ def test_descriptions_with_passwords(monkeypatch):
     rows, findings, _ = cli.audit("10.0.0.10", args(no_descriptions=False))
     by = {f.check: f for f in findings}
     f = by["userenum-description-password"]
-    assert f.severity == "high" and f.evidence["accounts"] == ["helpdesk"] and "Helpdesk1" in f.detail
+    assert f.severity == "high" and f.evidence["accounts"] == ["helpdesk"] and "Helpdesk1" not in f.detail
     users = {r["name"]: r for r in rows if r["kind"] == "user"}
     assert users["svc_sql"]["detail"] == "description: SQL service account"
 

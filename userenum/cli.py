@@ -27,6 +27,11 @@ PW_WORDS = re.compile(r"(pass(word|wd|wort)?|pwd|pw\s*[:=]|kennwort|parola|şifr
                       r"credential)", re.I)
 
 
+
+def mask_description(text: str) -> str:
+    """Masks a description that mentions a password (same rule as ADPosture): every word keeps its first two characters."""
+    return re.sub(r"([:=]\s*|\s)(\S{2})\S+", r"\1\2***", text)
+
 class Audit:
     def __init__(self, host: str, args) -> None:
         self.host, self.args = host, args
@@ -141,9 +146,11 @@ class Audit:
         hits = []
         for rid, name, _uac, desc, full in disp:
             if desc:
-                self.add(name, "samr", rid, "description: " + desc[:80])
-                if PW_WORDS.search(desc):
-                    hits.append("%s: %s" % (name, desc[:120]))
+                secret = bool(PW_WORDS.search(desc))
+                shown = desc if not secret or getattr(self.args, "show_secrets", False) else mask_description(desc)
+                self.add(name, "samr", rid, "description: " + shown[:80])
+                if secret:
+                    hits.append("%s: %s" % (name, shown[:120]))
         if hits:
             self.find(445, "userenum-description-password", "%d account description(s) mention a password" % len(hits), "high",
                       "Readable over SAMR from a %s session on %s, without any account: %s." % (self.label, self.host, "; ".join(hits[:20])),
@@ -350,6 +357,7 @@ def parser():
     g.add_argument("--no-smb", action="store_true", help="skip the SAMR / LSA null-session checks")
     g.add_argument("--no-guest", action="store_true", help="do not retry SAMR / LSA with the guest account when the null session gets nothing")
     g.add_argument("--no-descriptions", action="store_true", help="do not read account descriptions over SAMR")
+    g.add_argument("--show-secrets", action="store_true", help="show descriptions that mention a password unmasked")
     g.add_argument("--no-cldap", action="store_true", help="check names with Kerberos only (logs 4768 events)")
     g.add_argument("--no-kerberos", action="store_true", help="no AS-REQs (no AS-REP roastable check)")
     p.set_defaults(timeout=5.0)

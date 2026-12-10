@@ -230,3 +230,9 @@ def test_rid_cycling_stops_after_gap(monkeypatch):
     seen.clear()
     rows, _, _ = cli.audit("10.0.0.10", args(rid_gap=300, no_kerberos=True, no_cldap=True))
     assert "bob" not in {r["name"] for r in rows if r["kind"] == "user"} and len(seen) == 1 + 5
+
+
+def test_description_passwords_are_masked():
+    from userenum.cli import mask_description
+    m = mask_description("temp password: Helpdesk1")
+    assert "Helpdesk1" not in m and m.startswith("temp")
